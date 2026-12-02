@@ -1,6 +1,6 @@
 {
-  "latest": "2.51",
-  "note": "구글시트 연결이 더 안정적이고, 누가기록 저장이 안 되면 알려드려요 · 출결 현황 창이 저절로 닫히지 않아요 — 앱 쓰시는 분은 ⚙️설정 → ⬆️업데이트에서 바로 받으세요",
+  "latest": "2.52",
+  "note": "사진 크게 보기에서 ◀ ▶을 눌러도 창이 닫히지 않아요 · 구글시트 연결이 더 안정적이에요 — 앱 쓰시는 분은 ⚙️설정 → ⬆️업데이트에서 바로 받으세요",
   "url": "https://ppaksaem-vibecoding.pages.dev/guide/update.html",
   "mainHtmlUrl": "https://ppaksaem-vibecoding.pages.dev/boards/%EC%8C%A4%EB%B3%B4%EB%93%9C",
   "classLatest": "1.15",

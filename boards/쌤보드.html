@@ -1179,8 +1179,16 @@
     border:none;box-shadow:none;padding:0;
   }
   .pv-wrap{display:flex;flex-direction:column;align-items:center;gap:9px;}
+  /* 🔴 픽스97: 사진 자리를 **고정 크기**로 잡는다. 옛 상자는 사진 크기를 따라 커졌다 작아졌는데, 가운데 정렬이라
+     사진이 낮아지면 아래 버튼 줄이 위로 올라갔다(실측: 세로→파노라마에서 약 90px). 버튼은 mousedown에 사진을 바꾸므로
+     손을 떼는 지점이 상자 밖(배경)이 되고, click이 오버레이로 가서 창이 닫혔다(§2 픽스95와 같은 함정).
+     → 사진은 이 무대 안에서만 커지고 작아진다. 버튼 줄·설명 줄은 어떤 사진이든 같은 자리에 있다. */
+  .pv-stage{
+    width:min(86vw,1080px);height:74vh;
+    display:flex;align-items:center;justify-content:center;
+  }
   .pv-img{
-    max-width:min(86vw,1080px);max-height:74vh;border-radius:12px;
+    max-width:100%;max-height:100%;border-radius:12px;
     box-shadow:0 12px 40px rgba(0,0,0,.45);background:#000;display:block;
   }
   .pv-bar{display:flex;align-items:center;gap:8px;justify-content:center;flex-wrap:wrap;}
@@ -1189,10 +1197,14 @@
     background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.25);
   }
   .pv-bar button:hover{background:rgba(255,255,255,.24);}
-  .pv-bar .idx{font-size:11.5px;color:rgba(255,255,255,.8);min-width:56px;text-align:center;}
+  .pv-bar .idx{font-size:11.5px;color:rgba(255,255,255,.8);min-width:56px;text-align:center;font-variant-numeric:tabular-nums;}
+  /* 픽스97: 「✅ 걸었습니다」로 2초간 글자가 바뀌어도 옆 버튼이 밀리지 않게 */
+  #pvFrame{min-width:104px;}
+  /* 픽스97: 설명이 있는 사진·없는 사진·긴 사진이 섞여도 버튼 줄이 안 움직이게 **한 줄 고정**(전문은 마우스를 올리면) */
   .pv-cap{
-    font-size:12.5px;color:#fff;text-align:center;max-width:82vw;line-height:1.5;
-    text-shadow:0 1px 3px rgba(0,0,0,.6);min-height:18px;
+    font-size:12.5px;color:#fff;text-align:center;width:min(86vw,1080px);line-height:19px;height:19px;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    text-shadow:0 1px 3px rgba(0,0,0,.6);
   }
   .memo-sync-bar{display:flex;align-items:center;gap:6px;padding:5px 10px;flex-shrink:0;border-top:1px solid var(--border);}
   .memo-sync-status{font-size:10px;color:var(--text-muted);flex:1;}
@@ -2175,7 +2187,8 @@
 <div class="modal-overlay" id="photoViewModal">
   <div class="modal">
     <div class="pv-wrap">
-      <img class="pv-img" id="pvImg" alt=""/>
+      <!-- 픽스97: 무대는 사진보다 넓으므로, 사진 바깥 빈 곳을 누르면 예전처럼(배경 클릭) 닫는다 -->
+      <div class="pv-stage" onmousedown="if(event.target===this){event.preventDefault();closePhotoView();}"><img class="pv-img" id="pvImg" alt=""/></div>
       <div class="pv-cap" id="pvCap"></div>
       <div class="pv-bar">
         <button onmousedown="shiftPhotoView(-1)">◀ 이전</button>
@@ -2649,7 +2662,7 @@ function geminiAvailable(){ return !!((CFG.geminiApiKey||'').trim() || (GEMINI_P
 //     (GitHub 웹 편집 → Pages 자동 배포. latest는 "2.8"처럼 숫자만)
 //   · 오프라인/학교망 차단 시 조용히 무시 — 다른 기능에 영향 없음
 // ============================================================
-const APP_VERSION = '2.51';
+const APP_VERSION = '2.52';
 
 // ============================================================
 //   🔴 픽스57: 시트 통삭제 사고 방지 (2026-08-23 실제 사고 후 추가)
@@ -7763,7 +7776,7 @@ async function _renderPhotoView(){
   const img = document.getElementById('pvImg');
   if(img) img.src = _photoCache[ph.id] || '';
   const cap = document.getElementById('pvCap');
-  if(cap) cap.textContent = ph.cap || '';
+  if(cap){ cap.textContent = ph.cap || ''; cap.title = ph.cap || ''; }   // 픽스97: 한 줄로 잘리므로 전문은 title
   const idxEl = document.getElementById('pvIdx');
   if(idxEl) idxEl.textContent = `${_photoView+1} / ${_photoIndex.length}`;
 }

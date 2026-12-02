@@ -78,11 +78,18 @@
         "/images/스크린샷 2026-05-17 235152.png",
         "/images/pasted-image-1782042698521.png"
       ],
-      "version": "2.51",
-      "version_label": "쌤보드 v2.51 · 클래스 v1.15",
-      "release_date": "2026-09-28",
+      "version": "2.52",
+      "version_label": "쌤보드 v2.52 · 클래스 v1.15",
+      "release_date": "2026-12-02",
       "order": 2,
       "changelog": [
+        {
+          "version": "2.52 · 클래스 1.15",
+          "date": "2026-12-02",
+          "changes": [
+            "📷 [쌤보드] 사진 크게 보기에서 ◀ 이전 / 다음 ▶을 눌러도 창이 닫히지 않아요"
+          ]
+        },
         {
           "version": "2.51 · 클래스 1.15",
           "date": "2026-09-28",
